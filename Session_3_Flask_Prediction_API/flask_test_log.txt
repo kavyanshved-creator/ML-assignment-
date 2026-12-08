@@ -1,0 +1,12 @@
+﻿GET /health -> 200 {'model_version': 'v1', 'status': 'ok'}
+POST /predict (valid) -> 200 {'model_version': 'v1', 'predicted_price_inr': 102078}
+POST /predict (missing_field) -> 400 {'error': 'Missing required field(s): brand_tier'}
+POST /predict (non_numeric) -> 400 {'error': "Field 'km_driven' must be a number."}
+POST /predict (age_out_of_range) -> 400 {'error': "Field 'age_years' must be between 0 and 30."}
+POST /predict (negative_km_driven) -> 400 {'error': "Field 'km_driven' must not be negative."}
+POST /predict (not_json) -> 400 {'error': 'Request body must be valid JSON.'}
+POST /predict_batch (3 listings) -> 200 {'model_version': 'v1', 'predicted_prices_inr': [107566, 207351, 52904]}
+POST /predict_batch (empty) -> 400 {'error': 'Batch list must not be empty.'}
+POST /predict_batch (101 items) -> 400 {'error': 'Batch list must contain at most 100 listings.'}
+
+ALL FLASK API TESTS PASSED!
